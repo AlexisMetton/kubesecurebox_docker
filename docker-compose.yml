@@ -1,0 +1,242 @@
+services:
+  # Infrastructure
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - kubesecurebox-network
+
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kubesecurebox}
+      POSTGRES_USER: ${POSTGRES_USER:-kubesecurebox}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kubesecurebox}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - kubesecurebox-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - kubesecurebox-network
+
+  # API Gateway
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      - redis
+      - postgres
+    volumes:
+      - ./shared:/app/shared
+    networks:
+      - kubesecurebox-network
+
+  # Service VPN
+  vpn-service:
+    build: ./services/vpn-service
+    ports:
+      - "8080:8080"  # API de monitoring VPN
+    env_file:
+      - .env
+    volumes:
+      - ./services/vpn-service/protonvpn.ovpn:/app/protonvpn.ovpn:ro
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    privileged: true
+    networks:
+      - kubesecurebox-network
+
+  # Microservices
+  nmap-service:
+    build: ./services/nmap-service
+    ports:
+      - "8001:8001"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - nmap_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  hydra-service:
+    build: ./services/hydra-service
+    ports:
+      - "8002:8002"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - hydra_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  sqlmap-service:
+    build: ./services/sqlmap-service
+    ports:
+      - "8003:8003"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - sqlmap_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  # Nouveaux services de sécurité
+  john-service:
+    build: ./services/john-service
+    ports:
+      - "8004:8004"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - john_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  aircrack-service:
+    build: ./services/aircrack-service
+    ports:
+      - "8005:8005"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - aircrack_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  gobuster-service:
+    build: ./services/gobuster-service
+    ports:
+      - "8006:8006"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - gobuster_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  nikto-service:
+    build: ./services/nikto-service
+    ports:
+      - "8007:8007"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - nikto_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  wpscan-service:
+    build: ./services/wpscan-service
+    ports:
+      - "8008:8008"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - wpscan_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  enum4linux-service:
+    build: ./services/enum4linux-service
+    ports:
+      - "8009:8009"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - enum4linux_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  crackmapexec-service:
+    build: ./services/crackmapexec-service
+    ports:
+      - "8010:8010"
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - redis
+    volumes:
+      - crackmapexec_results:/app/results
+    networks:
+      - kubesecurebox-network
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    # Pas d'exposition directe - accès uniquement via Nginx
+    environment:
+      - REACT_APP_API_URL=
+      - WDS_SOCKET_HOST=0.0.0.0
+      - WDS_SOCKET_PORT=3001
+    depends_on:
+      - api-gateway
+    networks:
+      - kubesecurebox-network
+
+  # Reverse Proxy
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    environment:
+      - NGINX_SERVER_NAME=${NGINX_SERVER_NAME:-localhost}
+    depends_on:
+      - frontend
+      - api-gateway
+    networks:
+      - kubesecurebox-network
+
+volumes:
+  redis_data:
+  postgres_data:
+  rabbitmq_data:
+  nmap_results:
+  hydra_results:
+  sqlmap_results:
+  john_results:
+  aircrack_results:
+  gobuster_results:
+  nikto_results:
+  wpscan_results:
+  enum4linux_results:
+  crackmapexec_results:
+
+networks:
+  kubesecurebox-network:
+    driver: bridge 

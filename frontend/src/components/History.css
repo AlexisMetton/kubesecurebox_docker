@@ -1,0 +1,347 @@
+/* ===== STYLES SPÉCIFIQUES POUR History ===== */
+
+/* Texte de chargement */
+.history-loading-text {
+  color: #ecf0f1;
+  margin: 0;
+}
+
+/* Texte "aucun résultat" */
+.history-no-results {
+  color: #ecf0f1;
+  margin: 0;
+  text-align: center;
+}
+
+.tool-header-history {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+/* Grille de statistiques */
+.history-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.history-stat-card {
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.history-stat-card:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.history-stat-number {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.history-stat-number.total {
+  color: #3498db;
+}
+
+.history-stat-number.success {
+  color: #27ae60;
+}
+
+.history-stat-number.failed {
+  color: #e74c3c;
+}
+
+.history-stat-label {
+  color: #bdc3c7;
+  font-size: 14px;
+}
+
+/* Liste des éléments d'historique */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-item {
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.history-item.completed {
+  border-color: #27ae60;
+}
+
+.history-item.failed {
+  border-color: #e74c3c;
+}
+
+.history-item.running {
+  border-color: #f39c12;
+}
+
+.history-item-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.history-item-icon {
+  font-size: 1.5rem;
+}
+
+.history-item-content {
+  flex: 1;
+}
+
+.history-item-title {
+  color: #2c3e50;
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.history-item-meta {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 12px;
+}
+
+.history-item-status {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.history-item-status.completed {
+  background-color: #27ae60;
+}
+
+.history-item-status.failed {
+  background-color: #e74c3c;
+}
+
+.history-item-status.running {
+  background-color: #f39c12;
+}
+
+.history-item-details {
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.history-item-details p {
+  margin: 5px 0;
+}
+
+.history-item-details strong {
+  color: #3498db;
+}
+
+/* Modal de détails */
+.history-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.history-modal-content {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow: auto;
+  width: 90%;
+}
+
+.history-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.history-modal-title {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.history-modal-close {
+  background: none;
+  border: none;
+  color: #2c3e50;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.history-modal-close:hover {
+  color: #e74c3c;
+}
+
+.history-modal-body {
+  color: #2c3e50;
+}
+
+.history-modal-section {
+  margin-bottom: 20px;
+}
+
+.history-modal-section-title {
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+.history-info-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.history-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-style: dashed;
+  border-width: 1px;
+  border-color: #2c3e50;
+}
+
+.history-info-label {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.history-info-value {
+  color: #2c3e50;
+}
+
+.history-info-status {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #2c3e50;
+}
+
+.history-info-status.completed {
+  background-color: #27ae60;
+}
+
+.history-info-status.failed {
+  background-color: #e74c3c;
+}
+
+.history-info-status.running {
+  background-color: #f39c12;
+}
+
+/* Blocs de code dans le modal */
+.history-code-block {
+  background-color: #34495e;
+  padding: 15px;
+  border-radius: 6px;
+  overflow: auto;
+  font-size: 12px;
+  color: #ecf0f1;
+  margin-top: 10px;
+}
+
+.history-error-block {
+  background-color: #34495e;
+  padding: 15px;
+  border-radius: 6px;
+  overflow: auto;
+  font-size: 12px;
+  color: #e74c3c;
+  margin-top: 10px;
+}
+
+.history-error-title {
+  color: #e74c3c;
+  margin-bottom: 10px;
+}
+
+/* Liste des fonctionnalités */
+.history-features-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.history-features-list li {
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.history-features-list strong {
+  color: #3498db;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .history-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .history-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .history-modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .history-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* Animations */
+@keyframes history-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.history-item {
+  animation: history-fade-in 0.3s ease;
+}
+
+/* États de survol améliorés */
+.history-item:hover .history-item-icon {
+  transform: scale(1.1);
+}
+
+.history-stat-card:hover .history-stat-number {
+  transform: scale(1.05);
+} 

@@ -1,0 +1,196 @@
+/* ===== STYLES SPÉCIFIQUES POUR VPNStatus ===== */
+
+/* Statut de chargement */
+.vpn-loading-text {
+  color: #ecf0f1;
+  margin: 0;
+}
+
+/* Affichage d'erreur */
+.vpn-error-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.vpn-error-icon {
+  font-size: 1.2rem;
+}
+
+.vpn-error-text {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Indicateur de statut VPN */
+.vpn-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid;
+  transition: all 0.3s ease;
+}
+
+.vpn-status-indicator.connected {
+  background-color: rgba(39, 174, 96, 0.2);
+  border-color: #27ae60;
+}
+
+.vpn-status-indicator.disconnected {
+  background-color: rgba(231, 76, 60, 0.2);
+  border-color: #e74c3c;
+}
+
+.vpn-status-icon {
+  font-size: 1.2rem;
+}
+
+.vpn-status-text {
+  font-weight: bold;
+}
+
+.vpn-status-text.connected {
+  color: #27ae60;
+}
+
+.vpn-status-text.disconnected {
+  color: #e74c3c;
+}
+
+/* Grille d'informations VPN */
+.vpn-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.vpn-info-card {
+  padding: 10px;
+  background-color: white;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  border-style: dashed;
+  border-width: 1px;
+  border-color: #2c3e50;
+}
+
+.vpn-info-label {
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.vpn-info-value {
+  color: #2c3e50;
+}
+
+.vpn-info-value.success {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.vpn-info-value.error {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.vpn-info-value.small {
+  font-size: 12px;
+}
+
+/* Avertissement de sécurité */
+.vpn-security-warning {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: rgba(243, 156, 18, 0.2);
+  border: 1px solid #f39c12;
+  border-radius: 6px;
+  color: #f39c12;
+}
+
+/* Boutons d'action VPN */
+.vpn-action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vpn-connect-button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.vpn-connect-button:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+}
+
+.vpn-disconnect-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.vpn-disconnect-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+.vpn-refresh-button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.vpn-refresh-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .vpn-info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .vpn-action-buttons {
+    flex-direction: column;
+  }
+  
+  .vpn-action-buttons button {
+    width: 100%;
+  }
+}
+
+/* Animations */
+@keyframes vpn-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.vpn-status-indicator.connected .vpn-status-icon {
+  animation: vpn-pulse 2s infinite;
+} 
